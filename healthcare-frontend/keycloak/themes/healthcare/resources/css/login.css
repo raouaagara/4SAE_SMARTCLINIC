@@ -1,0 +1,258 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Serif+Display&display=swap');
+
+/* ── RESET & BASE ─────────────────────────────── */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  background: #0a2540 !important;
+}
+
+body,
+body.login-pf,
+.login-pf body {
+  font-family: 'DM Sans', sans-serif !important;
+  background-color: #0a2540 !important;
+  background-image: linear-gradient(135deg, #0a2540 0%, #0d3b6e 55%, #0a5c8a 100%) !important;
+  background-attachment: fixed !important;
+  min-height: 100vh !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  position: relative !important;
+  overflow: hidden !important;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  top: -80px; right: -80px;
+  width: 350px; height: 350px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.04);
+  pointer-events: none;
+}
+
+body::after {
+  content: '';
+  position: fixed;
+  bottom: -100px; left: -60px;
+  width: 420px; height: 420px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.03);
+  pointer-events: none;
+}
+
+/* ── LAYOUT ───────────────────────────────────── */
+#kc-container-wrapper,
+.login-pf-page,
+.container-fluid {
+  width: 100% !important;
+  max-width: 100% !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+#kc-container {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-height: 100vh !important;
+  padding: 32px 20px !important;
+}
+
+/* ── CARD ─────────────────────────────────────── */
+#kc-content,
+.card-pf {
+  background: #ffffff !important;
+  border-radius: 16px !important;
+  padding: 44px 48px !important;
+  width: 100% !important;
+  max-width: 420px !important;
+  box-shadow: 0 24px 64px rgba(0,0,0,0.28) !important;
+  border: none !important;
+  position: relative !important;
+}
+
+/* Badge sécurisé */
+#kc-content::before {
+  content: 'ESPACE SÉCURISÉ';
+  position: absolute;
+  top: -13px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #1a73c8;
+  color: white;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1.2px;
+  padding: 4px 16px;
+  border-radius: 20px;
+  white-space: nowrap;
+}
+
+/* ── HEADER ───────────────────────────────────── */
+#kc-header,
+#kc-header-wrapper {
+  display: none !important;
+}
+
+/* Logo + titre custom via ::before sur le form */
+#kc-form-login::before {
+  content: '';
+  display: block;
+  width: 58px; height: 58px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'%3E%3Cpath d='M12 2L4 6V12C4 16.42 7.5 20.56 12 22C16.5 20.56 20 16.42 20 12V6L12 2Z' fill='%231a73c8' opacity='0.15'/%3E%3Cpath d='M12 2L4 6V12C4 16.42 7.5 20.56 12 22C16.5 20.56 20 16.42 20 12V6L12 2Z' stroke='%231a73c8' stroke-width='1.5'/%3E%3Cpath d='M11 9H13V11H15V13H13V15H11V13H9V11H11V9Z' fill='%231a73c8'/%3E%3C/svg%3E") center/32px no-repeat;
+  background-color: #e8f4fd;
+  border-radius: 14px;
+  margin: 0 auto 16px;
+}
+
+#kc-page-title {
+  font-family: 'DM Serif Display', serif !important;
+  font-size: 22px !important;
+  color: #0a2540 !important;
+  text-align: center !important;
+  font-weight: 400 !important;
+  margin-bottom: 4px !important;
+}
+
+/* Sous-titre */
+#kc-content > div:first-child::after,
+#kc-info-message::before {
+  content: 'Système de Gestion Médicale';
+  display: block;
+  text-align: center;
+  font-size: 13px;
+  color: #6b8299;
+  margin-bottom: 24px;
+}
+
+/* ── DIVIDER ──────────────────────────────────── */
+#kc-form {
+  border-top: 1px solid #edf2f7;
+  padding-top: 24px;
+  margin-top: 4px;
+}
+
+/* ── LABELS ───────────────────────────────────── */
+#kc-form-login label,
+.login-pf label {
+  display: block !important;
+  font-size: 11.5px !important;
+  font-weight: 500 !important;
+  color: #4a6080 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.7px !important;
+  margin-bottom: 7px !important;
+}
+
+/* ── INPUTS ───────────────────────────────────── */
+#kc-form-login input[type="text"],
+#kc-form-login input[type="email"],
+#kc-form-login input[type="password"],
+.login-pf input[type="text"],
+.login-pf input[type="password"] {
+  width: 100% !important;
+  height: 46px !important;
+  border: 1.5px solid #dde6f0 !important;
+  border-radius: 10px !important;
+  padding: 0 14px !important;
+  font-size: 14px !important;
+  font-family: 'DM Sans', sans-serif !important;
+  color: #0a2540 !important;
+  background: #f8fafc !important;
+  outline: none !important;
+  box-shadow: none !important;
+  transition: border-color 0.2s, background 0.2s !important;
+  margin-bottom: 16px !important;
+}
+
+#kc-form-login input[type="text"]:focus,
+#kc-form-login input[type="password"]:focus {
+  border-color: #1a73c8 !important;
+  background: #ffffff !important;
+}
+
+#kc-form-login input::placeholder {
+  color: #b0bec5 !important;
+}
+
+/* ── FORGOT PASSWORD ──────────────────────────── */
+#kc-form-options,
+.login-pf-forgot-password {
+  text-align: right !important;
+  margin: -8px 0 20px !important;
+}
+
+#kc-form-options a,
+.login-pf-forgot-password a {
+  font-size: 12.5px !important;
+  color: #1a73c8 !important;
+  text-decoration: none !important;
+  font-weight: 500 !important;
+}
+
+#kc-form-options a:hover {
+  text-decoration: underline !important;
+}
+
+/* ── BOUTON CONNEXION ─────────────────────────── */
+#kc-login,
+input[type="submit"],
+button[type="submit"] {
+  width: 100% !important;
+  height: 48px !important;
+  background: #1a73c8 !important;
+  color: #ffffff !important;
+  border: none !important;
+  border-radius: 10px !important;
+  font-size: 15px !important;
+  font-weight: 600 !important;
+  font-family: 'DM Sans', sans-serif !important;
+  cursor: pointer !important;
+  letter-spacing: 0.3px !important;
+  transition: background 0.2s, transform 0.1s !important;
+  margin-top: 4px !important;
+  box-shadow: 0 4px 14px rgba(26,115,200,0.35) !important;
+}
+
+#kc-login:hover,
+input[type="submit"]:hover,
+button[type="submit"]:hover {
+  background: #1557a0 !important;
+  transform: translateY(-1px) !important;
+}
+
+#kc-login:active,
+input[type="submit"]:active {
+  transform: scale(0.98) !important;
+}
+
+/* ── FOOTER / REALM INFO ──────────────────────── */
+#kc-info,
+.login-pf-page-footer {
+  text-align: center !important;
+  margin-top: 20px !important;
+  font-size: 11.5px !important;
+  color: #94a3b8 !important;
+}
+
+/* ── MESSAGES D'ERREUR ────────────────────────── */
+#kc-form-login .alert-error,
+.login-pf .alert-error {
+  background: #fff5f5 !important;
+  border: 1px solid #fed7d7 !important;
+  border-radius: 8px !important;
+  padding: 10px 14px !important;
+  color: #c53030 !important;
+  font-size: 13px !important;
+  margin-bottom: 16px !important;
+}
+
+/* ── RESPONSIVE ───────────────────────────────── */
+@media (max-width: 480px) {
+  #kc-content, .card-pf {
+    padding: 36px 24px !important;
+    margin: 16px !important;
+  }
+}

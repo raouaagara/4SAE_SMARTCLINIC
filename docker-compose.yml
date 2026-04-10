@@ -1,0 +1,238 @@
+services:
+
+  # ── KEYCLOAK ──────────────────────────────────────────────
+  keycloak:
+    image: quay.io/keycloak/keycloak:23.0.7
+    container_name: keycloak
+    command: start-dev --import-realm
+    environment:
+      KEYCLOAK_ADMIN: admin
+      KEYCLOAK_ADMIN_PASSWORD: admin
+      KC_DB: dev-mem
+    ports:
+      - "8180:8080"
+    volumes:
+      - ./keycloak/realm-export.json:/opt/keycloak/data/import/realm-export.json
+    networks:
+      - healthcare-net
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/health/ready"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+
+  # ── RABBITMQ ──────────────────────────────────────────────
+  rabbitmq:
+    image: rabbitmq:3.12-management
+    container_name: rabbitmq
+    environment:
+      RABBITMQ_DEFAULT_USER: guest
+      RABBITMQ_DEFAULT_PASS: guest
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    networks:
+      - healthcare-net
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "ping"]
+      interval: 20s
+      timeout: 10s
+      retries: 5
+
+  # ── MYSQL - Patient DB ────────────────────────────────────
+  mysql-patient:
+    image: mysql:8.0
+    container_name: mysql-patient
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: patient_db
+      MYSQL_USER: patient_user
+      MYSQL_PASSWORD: patient_pass
+    ports:
+      - "3307:3306"
+    volumes:
+      - patient-data:/var/lib/mysql
+    networks:
+      - healthcare-net
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+
+  # ── MYSQL - Doctor DB ─────────────────────────────────────
+  mysql-doctor:
+    image: mysql:8.0
+    container_name: mysql-doctor
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: doctor_db
+      MYSQL_USER: doctor_user
+      MYSQL_PASSWORD: doctor_pass
+    ports:
+      - "3308:3306"
+    volumes:
+      - doctor-data:/var/lib/mysql
+    networks:
+      - healthcare-net
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+
+  # ── MYSQL - Dossier DB ────────────────────────────────────
+  mysql-dossier:
+    image: mysql:8.0
+    container_name: mysql-dossier
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: dossier_db
+      MYSQL_USER: dossier_user
+      MYSQL_PASSWORD: dossier_pass
+    ports:
+      - "3309:3306"
+    volumes:
+      - dossier-data:/var/lib/mysql
+    networks:
+      - healthcare-net
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+
+  # ── CONFIG SERVER ─────────────────────────────────────────
+  config-server:
+    build: ./config-server
+    container_name: config-server
+    ports:
+      - "8888:8888"
+    networks:
+      - healthcare-net
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8888/actuator/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+
+  # ── EUREKA (Discovery) ────────────────────────────────────
+  discovery-server:
+    build: ./eureka-server
+    container_name: discovery-server
+    ports:
+      - "8761:8761"
+    networks:
+      - healthcare-net
+    depends_on:
+      config-server:
+        condition: service_healthy
+
+  # ── PATIENT SERVICE ───────────────────────────────────────
+  patient-service:
+    build: ./patient-service
+    container_name: patient-service
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql-patient:3306/patient_db
+      SPRING_DATASOURCE_USERNAME: patient_user
+      SPRING_DATASOURCE_PASSWORD: patient_pass
+      SPRING_RABBITMQ_HOST: rabbitmq
+      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://discovery-server:8761/eureka/
+      SPRING_CONFIG_IMPORT: optional:configserver:http://config-server:8888
+    ports:
+      - "8081:8081"
+    networks:
+      - healthcare-net
+    depends_on:
+      mysql-patient:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+      discovery-server:
+        condition: service_started
+
+  # ── DOCTOR SERVICE ────────────────────────────────────────
+  doctor-service:
+    build: ./doctor-service
+    container_name: doctor-service
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql-doctor:3306/doctor_db
+      SPRING_DATASOURCE_USERNAME: doctor_user
+      SPRING_DATASOURCE_PASSWORD: doctor_pass
+      SPRING_RABBITMQ_HOST: rabbitmq
+      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://discovery-server:8761/eureka/
+      SPRING_CONFIG_IMPORT: optional:configserver:http://config-server:8888
+    ports:
+      - "8082:8082"
+    networks:
+      - healthcare-net
+    depends_on:
+      mysql-doctor:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+      discovery-server:
+        condition: service_started
+
+  # ── DOSSIER MEDICAL SERVICE ───────────────────────────────
+  dossier-medical-service:
+    build: ./dossier-medical-service
+    container_name: dossier-medical-service
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql-dossier:3306/dossier_db
+      SPRING_DATASOURCE_USERNAME: dossier_user
+      SPRING_DATASOURCE_PASSWORD: dossier_pass
+      SPRING_RABBITMQ_HOST: rabbitmq
+      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://discovery-server:8761/eureka/
+      SPRING_CONFIG_IMPORT: optional:configserver:http://config-server:8888
+    ports:
+      - "8083:8083"
+    networks:
+      - healthcare-net
+    depends_on:
+      mysql-dossier:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+      discovery-server:
+        condition: service_started
+
+  # ── API GATEWAY ───────────────────────────────────────────
+  api-gateway:
+    build: ./api-gateway
+    container_name: api-gateway
+    environment:
+      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://discovery-server:8761/eureka/
+      SPRING_CONFIG_IMPORT: optional:configserver:http://config-server:8888
+      SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_ISSUER_URI: http://keycloak:8080/realms/healthcare
+      SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_JWK_SET_URI: http://keycloak:8080/realms/healthcare/protocol/openid-connect/certs
+    ports:
+      - "8080:8080"
+    networks:
+      - healthcare-net
+    depends_on:
+      - discovery-server
+      - patient-service
+      - doctor-service
+      - dossier-medical-service
+      - keycloak
+
+  # ── FRONTEND REACT ────────────────────────────────────────
+  frontend:
+    build: ./healthcare-frontend
+    container_name: frontend
+    ports:
+      - "3000:80"
+    networks:
+      - healthcare-net
+    depends_on:
+      - api-gateway
+
+networks:
+  healthcare-net:
+    driver: bridge
+
+volumes:
+  patient-data:
+  doctor-data:
+  dossier-data:
