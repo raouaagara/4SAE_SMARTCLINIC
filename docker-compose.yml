@@ -81,23 +81,18 @@ services:
       timeout: 5s
       retries: 5
 
-  # ── MYSQL - Dossier DB ────────────────────────────────────
-  mysql-dossier:
-    image: mysql:8.0
-    container_name: mysql-dossier
-    environment:
-      MYSQL_ROOT_PASSWORD: root
-      MYSQL_DATABASE: dossier_db
-      MYSQL_USER: dossier_user
-      MYSQL_PASSWORD: dossier_pass
+  # ── MONGODB - Dossier DB ─────────────────────────────────────────
+  mongodb:
+    image: mongo:7.0
+    container_name: mongodb
     ports:
-      - "3309:3306"
+      - "27017:27017"
     volumes:
-      - dossier-data:/var/lib/mysql
+      - dossier-data:/data/db
     networks:
       - healthcare-net
     healthcheck:
-      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      test: ["CMD", "mongosh", "--eval", "db.adminCommand('ping')"]
       interval: 15s
       timeout: 5s
       retries: 5
@@ -179,9 +174,7 @@ services:
     build: ./dossier-medical-service
     container_name: dossier-medical-service
     environment:
-      SPRING_DATASOURCE_URL: jdbc:mysql://mysql-dossier:3306/dossier_db
-      SPRING_DATASOURCE_USERNAME: dossier_user
-      SPRING_DATASOURCE_PASSWORD: dossier_pass
+      SPRING_DATA_MONGODB_URI: mongodb://mongodb:27017/dossier_db
       SPRING_RABBITMQ_HOST: rabbitmq
       EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://discovery-server:8761/eureka/
       SPRING_CONFIG_IMPORT: optional:configserver:http://config-server:8888
@@ -190,7 +183,7 @@ services:
     networks:
       - healthcare-net
     depends_on:
-      mysql-dossier:
+      mongodb:
         condition: service_healthy
       rabbitmq:
         condition: service_healthy

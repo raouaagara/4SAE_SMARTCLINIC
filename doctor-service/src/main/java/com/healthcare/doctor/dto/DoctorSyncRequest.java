@@ -1,4 +1,4 @@
-﻿package com.healthcare.doctor.dto;
+package com.healthcare.doctor.dto;
 
 import lombok.Data;
 
