@@ -1,0 +1,317 @@
+{
+  "info": {
+    "name": "MS-Médecins API",
+    "description": "SmartClinic - MS-Médecins Microservice API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. Créer un Médecin",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nom\": \"Dupont\",\n  \"prenom\": \"Jean\",\n  \"email\": \"jean.dupont@example.com\",\n  \"telephone\": \"0612345678\",\n  \"matricule\": \"MED001\",\n  \"specialite\": \"Cardiologie\",\n  \"licence\": \"LIC001\",\n  \"bio\": \"Cardiologue expérimenté\",\n  \"adresse\": \"123 Rue de la Paix\",\n  \"codePostal\": \"75000\",\n  \"ville\": \"Paris\",\n  \"pays\": \"France\",\n  \"tauxHoraire\": 150.0,\n  \"statut\": \"ACTIF\",\n  \"accepteNotifications\": true,\n  \"accepteSMS\": true\n}\n"
+        },
+        "url": {
+          "raw": "http://localhost:8081/api/medecins",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8081",
+          "path": ["api", "medecins"]
+        }
+      }
+    },
+    {
+      "name": "2. Récupérer tous les Médecins",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8081/api/medecins",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8081",
+          "path": ["api", "medecins"]
+        }
+      }
+    },
+    {
+      "name": "3. Récupérer un Médecin par ID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8081/api/medecins/1",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8081",
+          "path": ["api", "medecins", "1"]
+        }
+      }
+    },
+    {
+      "name": "4. Rechercher Médecins par terme",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8081/api/medecins/search?search=Dupont",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8081",
+          "path": ["api", "medecins", "search"],
+          "query": [
+            {
+              "key": "search",
+              "value": "Dupont"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "5. Rechercher par Email",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8081/api/medecins/email/jean.dupont@example.com",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8081",
+          "path": ["api", "medecins", "email", "jean.dupont@example.com"]
+        }
+      }
+    },
+    {
+      "name": "6. Rechercher par Matricule",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8081/api/medecins/matricule/MED001",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8081",
+          "path": ["api", "medecins", "matricule", "MED001"]
+        }
+      }
+    },
+    {
+      "name": "7. Rechercher par Spécialité",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8081/api/medecins/specialite/Cardiologie",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8081",
+          "path": ["api", "medecins", "specialite", "Cardiologie"]
+        }
+      }
+    },
+    {
+      "name": "8. Mettre à jour un Médecin",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nom\": \"Dupont\",\n  \"prenom\": \"Jean\",\n  \"email\": \"jean.dupont@example.com\",\n  \"telephone\": \"0612345678\",\n  \"matricule\": \"MED001\",\n  \"specialite\": \"Cardiologie\",\n  \"licence\": \"LIC001\",\n  \"bio\": \"Cardiologue très expérimenté\",\n  \"adresse\": \"123 Rue de la Paix\",\n  \"codePostal\": \"75000\",\n  \"ville\": \"Paris\",\n  \"pays\": \"France\",\n  \"tauxHoraire\": 180.0,\n  \"statut\": \"ACTIF\",\n  \"accepteNotifications\": true,\n  \"accepteSMS\": true\n}\n"
+        },
+        "url": {
+          "raw": "http://localhost:8081/api/medecins/1",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8081",
+          "path": ["api", "medecins", "1"]
+        }
+      }
+    },
+    {
+      "name": "9. Supprimer un Médecin",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8081/api/medecins/1",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8081",
+          "path": ["api", "medecins", "1"]
+        }
+      }
+    },
+    {
+      "name": "10. Récupérer Médecins Actifs",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8081/api/medecins/actifs/tous",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8081",
+          "path": ["api", "medecins", "actifs", "tous"]
+        }
+      }
+    },
+    {
+      "name": "11. Médecins Actifs par Spécialité",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8081/api/medecins/actifs/specialite/Cardiologie",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8081",
+          "path": ["api", "medecins", "actifs", "specialite", "Cardiologie"]
+        }
+      }
+    },
+    {
+      "name": "12. Médecins Triés par Charge",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8081/api/medecins/charge/ordre",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8081",
+          "path": ["api", "medecins", "charge", "ordre"]
+        }
+      }
+    },
+    {
+      "name": "13. Stats - Médecins Actifs",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8081/api/medecins/stats/actifs",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8081",
+          "path": ["api", "medecins", "stats", "actifs"]
+        }
+      }
+    },
+    {
+      "name": "14. Stats - Total Médecins",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8081/api/medecins/stats/total",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8081",
+          "path": ["api", "medecins", "stats", "total"]
+        }
+      }
+    },
+    {
+      "name": "15. Dashboard Stats",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8081/api/medecins/stats/dashboard",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8081",
+          "path": ["api", "medecins", "stats", "dashboard"]
+        }
+      }
+    },
+    {
+      "name": "16. Exporter en Excel",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8081/api/medecins/export/excel",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8081",
+          "path": ["api", "medecins", "export", "excel"]
+        }
+      }
+    },
+    {
+      "name": "17. Exporter en CSV",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8081/api/medecins/export/csv",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8081",
+          "path": ["api", "medecins", "export", "csv"]
+        }
+      }
+    },
+    {
+      "name": "18. Envoyer Notification Rendez-vous",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"patient_id\": 1,\n  \"date_rendez_vous\": \"2026-04-15 14:30\"\n}\n"
+        },
+        "url": {
+          "raw": "http://localhost:8081/api/medecins/1/notifications/rendez-vous",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8081",
+          "path": ["api", "medecins", "1", "notifications", "rendez-vous"]
+        }
+      }
+    },
+    {
+      "name": "19. Envoyer Rappel SMS",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}\n"
+        },
+        "url": {
+          "raw": "http://localhost:8081/api/medecins/1/notifications/rappel",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8081",
+          "path": ["api", "medecins", "1", "notifications", "rappel"]
+        }
+      }
+    }
+  ]
+}
