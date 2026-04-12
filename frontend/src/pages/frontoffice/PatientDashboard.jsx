@@ -64,7 +64,7 @@ const Field = ({ label, name, value, onChange, type = 'text', options }) => (
 );
 
 const PatientDashboard = () => {
-  const { user, keycloak } = useAuth();
+  const { user } = useAuth();
   const [patient,   setPatient]   = useState(null);
   const [doctor,    setDoctor]    = useState(null);
   const [loading,   setLoading]   = useState(true);
@@ -91,8 +91,8 @@ const PatientDashboard = () => {
         const res  = await patientService.getAll();
         const list = Array.isArray(res.data) ? res.data : (res.data?.content ?? []);
         console.log('[Patient] list:', list);
-        console.log('[Patient] user email:', user.email, '| keycloak email:', keycloak?.tokenParsed?.email);
-        const me   = list.find(p => p.email === user.email || p.email === keycloak?.tokenParsed?.email);
+        console.log('[Patient] user email:', user.email);
+        const me = list.find(p => p.email === user.email);
         console.log('[Patient] found:', me);
         if (me) {
           setPatient(me);
