@@ -1,0 +1,7 @@
+com\lundi\appointment\entity\Appointment.class
+com\lundi\appointment\service\AppointmentService.class
+com\lundi\appointment\repository\AppointmentRepository.class
+com\lundi\appointment\controller\AppointmentController.class
+com\lundi\appointment\entity\Appointment$AppointmentStatus.class
+com\lundi\appointment\AppointmentServiceApplication.class
+com\lundi\appointment\config\CorsConfig.class
