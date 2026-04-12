@@ -29,6 +29,26 @@ spring:
           uri: lb://ms-medecins
           predicates:
             - Path=/api/medecins/**
+        - id: patient-service-route
+          uri: lb://patient-service
+          predicates:
+            - Path=/api/patients/**
+        - id: emergency-service-route
+          uri: lb://emergency
+          predicates:
+            - Path=/api/urgences/**
+        - id: auth-service-route
+          uri: lb://auth-service
+          predicates:
+            - Path=/api/auth/**
+        - id: appointment-service-route
+          uri: lb://appointment-service
+          predicates:
+            - Path=/api/appointments/**
+        - id: dossier-medical-service-route
+          uri: lb://dossier-medical-service
+          predicates:
+            - Path=/api/dossiers/**
       discovery:
         locator:
           enabled: true
