@@ -1,7 +1,0 @@
-com\lundi\auth\AuthServiceApplication.class
-com\lundi\auth\config\CorsConfig.class
-com\lundi\auth\entity\User$UserRole.class
-com\lundi\auth\entity\User.class
-com\lundi\auth\repository\UserRepository.class
-com\lundi\auth\controller\UserController.class
-com\lundi\auth\service\UserService.class
